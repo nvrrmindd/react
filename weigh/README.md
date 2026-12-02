@@ -62,41 +62,15 @@ npm run dev
 
 Build: `npm run build`. The output goes to `weigh/dist/` and is served by GitHub Pages from the repo root.
 
-## My exact prompts
+## My prompt
 
-The project was generated with AI (Claude Code) from these prompts, written exactly as I typed them.
-
-**Prompt 1** (the assignment + idea):
+The whole app was generated with AI (Claude Code) from this prompt:
 
 ```
-Bonus Task. AI only project
-Generate completely new React application with AI.
-Requirements: Project idea has to be original, fun and as non-basic as possible. The application must be fully functional, interactive, visually appealing, responsive and deployed.
-Submission:
-1. Deployed application link
-2. Github link with
-   1. your project code
-   2. Readme file with your project idea description and your exact prompt
+Generate completely new React application. Idea has to be original, fun and non-basic, fully functional, interactive, visually appealing, responsive and deployed.
 
-короче еще эту сделать надо, посмотри у мя в гитхабе есть проект трастабл, можно ли его как то взять чисто фронтенд реакт и не ии вердикшн а в целом вердикт над люой инфой сделать сайтом и что то креативное и смешное придумать, пор дизайну тоже придумай что то  или мб если есть другая идея по типу таких сайтов то. тоже можешь предлагать, вот например - https://neal.fun/size-of-life/, очень крутой дизайн, крутая идея, весело и креативно
-```
-
-**Prompt 2** (design feedback):
-
-```
-мне уже дизайн не нравитмя, го что то похожее на сайз оф лайт сайтский дизайн …
-```
-
-(The rest of that message was about git settings, not about the app.)
-
-**Prompt 3** (final idea):
-
-```
-ладго го лушче как сайз оф еврисинг дизайн и анимация такое же использовать и сделаем ту идею скок я вешу в каибарах в айфонах и тд
-```
-
-**Prompt 4** (polish):
-
-```
-бля вид человека  не нравится, по дркгому можно нарисовать по красивее но с простатой? и почему тоотко капибара вейт ин иверитинг пусть будет и картинки бери прям. синтернета и обрезь лищнее или просто готовые ьез фона бери если возможно, много токенов не сожри
+сделай сайт "сколько я вешу в капибарах, айфонах и тд" — weight in everything. дизайн и анимации как на https://neal.fun/size-of-life/: по одному предмету на экране, стоят на земле с тенью, рядом я в масштабе, камера плавно зумится, круглые кнопки ←/→, свайп, стрелки на клаве и линейка снизу.
+юзер вводит вес (кг/фунты, ползунок), выбирает человечка и идёт от скрепки до Солнца: батарейка, баурсак, банан, айфон, бешбармак, макбук, кошка, капибара, корова, слон, ти-рекс, синий кит, самолёт, башня, Луна, Земля, Солнце. на каждом шаге фраза типа "ты весишь как 352 айфона" или "корова весит как 10 тебя", кучка этих предметов и смешной факт. небо меняется по ходу, в конце космос.
+в конце итоги: я в капибарах, айфонах, бананах, баурсаках, бешбармаке, % синего кита, доля Земли, мой вес на Луне/Марсе/Юпитере, скачать картинку-карточку и скопировать ссылку.
+картинки нормальные 3D без фона (если капибары нет — нарисуй сам), человечка покрасивее но просто. звуки, сохранять настройки, ссылкой можно делиться.
 ```
