@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-BYnE9I3b.js";var t=e();function n({children:e,type:n=`neutral`}){return(0,t.jsx)(`span`,{className:`badge ${n}`,children:e})}export{n as t};

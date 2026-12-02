@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    // Each user can read and write ONLY their own data.
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      match /favorites/{careerId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // server-side validation (the client validates too, but the client can be bypassed)
+      match /profiles/{profileId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.title is string
+          && request.resource.data.title.size() >= 3
+          && request.resource.data.skills is list
+          && request.resource.data.skills.size() > 0
+          && request.resource.data.hoursPerWeek is number
+          && request.resource.data.hoursPerWeek >= 1
+          && request.resource.data.hoursPerWeek <= 60;
+      }
+
+      match /plans/{careerId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.steps is list
+          && request.resource.data.readiness is number
+          && request.resource.data.readiness >= 0
+          && request.resource.data.readiness <= 100;
+      }
+    }
+  }
+}
