@@ -13,8 +13,8 @@
       "_jsx-runtime-BYnE9I3b.js"
     ]
   },
-  "_FavoriteButton-BJhQV_0-.js": {
-    "file": "assets/FavoriteButton-BJhQV_0-.js",
+  "_FavoriteButton-DXzp_F8T.js": {
+    "file": "assets/FavoriteButton-DXzp_F8T.js",
     "name": "FavoriteButton",
     "imports": [
       "_jsx-runtime-BYnE9I3b.js",
@@ -51,16 +51,16 @@
     "file": "assets/jsx-runtime-BYnE9I3b.js",
     "name": "jsx-runtime"
   },
-  "_usePlans-Dv6R8U55.js": {
-    "file": "assets/usePlans-Dv6R8U55.js",
+  "_usePlans-f2IIs7PX.js": {
+    "file": "assets/usePlans-f2IIs7PX.js",
     "name": "usePlans",
     "imports": [
       "_jsx-runtime-BYnE9I3b.js",
       "index.html"
     ]
   },
-  "_useSkillProfiles-5kZx8PO8.js": {
-    "file": "assets/useSkillProfiles-5kZx8PO8.js",
+  "_useSkillProfiles-D5ggctgT.js": {
+    "file": "assets/useSkillProfiles-D5ggctgT.js",
     "name": "useSkillProfiles",
     "imports": [
       "_jsx-runtime-BYnE9I3b.js",
@@ -72,7 +72,7 @@
     "name": "validation"
   },
   "index.html": {
-    "file": "assets/index-D3rdLUcV.js",
+    "file": "assets/index-BAyVelSU.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -91,7 +91,7 @@
       "src/pages/ProfilePage.jsx"
     ],
     "css": [
-      "assets/index-DsXtuECs.css"
+      "assets/index-Ckd-BISQ.css"
     ]
   },
   "src/pages/AboutPage.jsx": {
@@ -104,7 +104,7 @@
     ]
   },
   "src/pages/CareerDetailsPage.jsx": {
-    "file": "assets/CareerDetailsPage-A_KICgvZ.js",
+    "file": "assets/CareerDetailsPage-CQThEXda.js",
     "name": "CareerDetailsPage",
     "src": "src/pages/CareerDetailsPage.jsx",
     "isDynamicEntry": true,
@@ -112,42 +112,42 @@
       "_jsx-runtime-BYnE9I3b.js",
       "index.html",
       "_Badge-Rl7kvFes.js",
-      "_FavoriteButton-BJhQV_0-.js",
-      "_useSkillProfiles-5kZx8PO8.js",
-      "_usePlans-Dv6R8U55.js",
+      "_FavoriteButton-DXzp_F8T.js",
+      "_useSkillProfiles-D5ggctgT.js",
+      "_usePlans-f2IIs7PX.js",
       "_Alert-M5RLT9Cs.js",
       "_PlanCard-DAZzLLhJ.js"
     ]
   },
   "src/pages/CareersPage.jsx": {
-    "file": "assets/CareersPage-BJNf8mbG.js",
+    "file": "assets/CareersPage-DFLN55_c.js",
     "name": "CareersPage",
     "src": "src/pages/CareersPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-BYnE9I3b.js",
       "index.html",
-      "_usePlans-Dv6R8U55.js",
+      "_usePlans-f2IIs7PX.js",
       "_constants-X6Hw9Ncn.js",
       "_Badge-Rl7kvFes.js",
-      "_FavoriteButton-BJhQV_0-.js"
+      "_FavoriteButton-DXzp_F8T.js"
     ]
   },
   "src/pages/DashboardPage.jsx": {
-    "file": "assets/DashboardPage-BmvoHKGZ.js",
+    "file": "assets/DashboardPage-BxyLqlgl.js",
     "name": "DashboardPage",
     "src": "src/pages/DashboardPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-BYnE9I3b.js",
       "index.html",
-      "_usePlans-Dv6R8U55.js",
+      "_usePlans-f2IIs7PX.js",
       "_StatCard-BwOws1NW.js",
       "_constants-X6Hw9Ncn.js"
     ]
   },
   "src/pages/FavoritesPage.jsx": {
-    "file": "assets/FavoritesPage-H_NzEPdj.js",
+    "file": "assets/FavoritesPage-BYxapN_E.js",
     "name": "FavoritesPage",
     "src": "src/pages/FavoritesPage.jsx",
     "isDynamicEntry": true,
@@ -157,7 +157,7 @@
     ]
   },
   "src/pages/LoginPage.jsx": {
-    "file": "assets/LoginPage-D8-ykULo.js",
+    "file": "assets/LoginPage-BdbPwhXx.js",
     "name": "LoginPage",
     "src": "src/pages/LoginPage.jsx",
     "isDynamicEntry": true,
@@ -169,21 +169,21 @@
     ]
   },
   "src/pages/ProfilePage.jsx": {
-    "file": "assets/ProfilePage-CjWPKkEQ.js",
+    "file": "assets/ProfilePage-BPR3xrPS.js",
     "name": "ProfilePage",
     "src": "src/pages/ProfilePage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-BYnE9I3b.js",
       "index.html",
-      "_usePlans-Dv6R8U55.js",
-      "_useSkillProfiles-5kZx8PO8.js",
+      "_usePlans-f2IIs7PX.js",
+      "_useSkillProfiles-D5ggctgT.js",
       "_StatCard-BwOws1NW.js",
       "_PlanCard-DAZzLLhJ.js"
     ]
   },
   "src/pages/SignupPage.jsx": {
-    "file": "assets/SignupPage-C9xLWuSx.js",
+    "file": "assets/SignupPage-BfQy26OR.js",
     "name": "SignupPage",
     "src": "src/pages/SignupPage.jsx",
     "isDynamicEntry": true,
@@ -196,13 +196,13 @@
     ]
   },
   "src/pages/SkillProfilesPage.jsx": {
-    "file": "assets/SkillProfilesPage-CeYHSdV2.js",
+    "file": "assets/SkillProfilesPage-BroOUZ-X.js",
     "name": "SkillProfilesPage",
     "src": "src/pages/SkillProfilesPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-BYnE9I3b.js",
-      "_useSkillProfiles-5kZx8PO8.js",
+      "_useSkillProfiles-D5ggctgT.js",
       "_FormField-Bd9MlFB9.js",
       "_validation-yYQhqC2n.js",
       "index.html",
