@@ -5,7 +5,7 @@ import Badge from '../components/Badge'
 import FavoriteButton from '../components/FavoriteButton'
 import PlanPanel from '../components/PlanPanel'
 import RiskGauge from '../components/RiskGauge'
-import { themeOf } from '../categoryTheme'
+import { photoOf } from '../categoryTheme'
 
 export default function CareerDetailsPage() {
   const { id } = useParams()
@@ -26,7 +26,6 @@ export default function CareerDetailsPage() {
   if (loading || !career) return <StatusMessage type="loading" text="Loading career…" />
 
   const growth = `${career.growthForecast > 0 ? '+' : ''}${career.growthForecast}%`
-  const theme = themeOf(career.category)
 
   return (
     <section>
@@ -37,13 +36,13 @@ export default function CareerDetailsPage() {
 
       <div className="detail-layout">
         <article className="detail">
-          <header className="detail-banner" style={{ background: theme.color, color: theme.text }}>
+          <header className="detail-banner">
             <div>
               <p className="eyebrow">{career.category} · {career.level}</p>
               <h1>{career.title}</h1>
               <p className="salary big">${career.salary.toLocaleString()} / month</p>
             </div>
-            <img src={theme.image} alt="" />
+            <img src={photoOf(career.category, career.level)} alt="" />
           </header>
 
           <div className="detail-gauge">

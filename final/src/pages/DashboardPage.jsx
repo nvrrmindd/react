@@ -8,9 +8,9 @@ import StatCard from '../components/StatCard'
 import Breakdown from '../components/Breakdown'
 import StatusMessage from '../components/StatusMessage'
 import { LEVELS } from '../constants'
-import { themeOf } from '../categoryTheme'
 
-const riskColor = { Low: '#1f8a70', Medium: '#f2b134', High: '#e85d3f' }
+// same palette as the Trustable charts: calm plum, orange, red
+const riskColor = { Low: '#5e5574', Medium: '#e07b30', High: '#b0231a' }
 
 export default function DashboardPage() {
   const { user } = useAuth()
@@ -74,11 +74,10 @@ export default function DashboardPage() {
               rows={stats.automationByCategory}
               max={100}
               suffix="%"
-              colorFor={(category) => themeOf(category).color}
               linkFor={(category) => link({ category, sort: 'risk' })}
             />
             <Breakdown title="Careers by AI risk" rows={stats.byRisk} colorFor={(r) => riskColor[r]} linkFor={(aiRisk) => link({ aiRisk })} />
-            <Breakdown title="Careers by demand" rows={stats.byDemand} colorFor={(d) => ({ High: '#1f8a70', Medium: '#2f5bd3', Low: '#e85d3f' })[d]} linkFor={(demand) => link({ demand })} />
+            <Breakdown title="Careers by demand" rows={stats.byDemand} colorFor={(d) => ({ High: '#6d4ee0', Medium: '#b9a6f5', Low: '#5e5574' })[d]} linkFor={(demand) => link({ demand })} />
             {user ? (
               <Breakdown title="My plans by status" rows={stats.plansByStatus} />
             ) : (

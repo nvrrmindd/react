@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import credits from '../photoCredits.json'
 
 export default function AboutPage() {
   return (
@@ -26,6 +27,16 @@ export default function AboutPage() {
       <h3>Tech</h3>
       <p className="muted">React 19, React Router, Context API, Firebase Auth and Firestore, Service Worker (PWA).</p>
       <Link to="/careers" className="btn">Browse careers</Link>
+
+      <h3>Photo credits</h3>
+      <p className="muted small">Photos from Wikimedia Commons, used under their free licences.</p>
+      <ul className="credits small">
+        {credits.map((c) => (
+          <li key={c.file}>
+            <a href={c.source} target="_blank" rel="noreferrer">{c.file.split('/').pop()}</a> · {c.author} · {c.license}
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

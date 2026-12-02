@@ -3,7 +3,7 @@ import { Link, Navigate, useLocation } from 'react-router'
 import { getAuthErrorMessage, useAuth } from '../context/AuthContext'
 import FormField from '../components/FormField'
 import Alert from '../components/Alert'
-import heroImage from '../assets/illustrations/hero.svg'
+import { photoOf } from '../categoryTheme'
 
 export default function LoginPage() {
   const { user, login, loginWithGoogle } = useAuth()
@@ -38,7 +38,7 @@ export default function LoginPage() {
 
   return (
     <section className="auth-card">
-      <img src={heroImage} alt="" className="auth-art" />
+      <img src={photoOf('Operations', 'Senior')} alt="" className="auth-art" />
       <h1>Log in</h1>
       <form className="form" onSubmit={handleSubmit} noValidate>
         <FormField label="Email" name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} />

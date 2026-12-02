@@ -3,7 +3,7 @@ import { Link, Navigate } from 'react-router'
 import { getAuthErrorMessage, useAuth } from '../context/AuthContext'
 import FormField from '../components/FormField'
 import Alert from '../components/Alert'
-import heroImage from '../assets/illustrations/hero.svg'
+import { photoOf } from '../categoryTheme'
 import { validateEmail, validatePassword } from '../services/validation'
 
 export default function SignupPage() {
@@ -49,7 +49,7 @@ export default function SignupPage() {
 
   return (
     <section className="auth-card">
-      <img src={heroImage} alt="" className="auth-art" />
+      <img src={photoOf('Operations', 'Senior')} alt="" className="auth-art" />
       <h1>Sign up</h1>
       <form className="form" onSubmit={handleSubmit} noValidate>
         <FormField label="Name (optional)" name="name" autoComplete="name" value={form.name} onChange={handleChange} />

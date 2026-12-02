@@ -1,32 +1,21 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router'
-import heroImage from '../assets/illustrations/hero.svg'
 import { useAuth } from '../context/AuthContext'
 import { useAllCareers } from '../hooks/useCareers'
 import useDashboardStats from '../hooks/useDashboardStats'
-import Ticker from '../components/Ticker'
 import RiskGauge from '../components/RiskGauge'
-import { categoryTheme } from '../categoryTheme'
+import { CATEGORY_NAMES, photoOf } from '../categoryTheme'
 
 export default function HomePage() {
   const { user } = useAuth()
   const { data: careers } = useAllCareers() // same cached request as the dashboard
   const stats = useDashboardStats(careers, [], '')
 
-  // derived data for the ticker and the "risk vs safe" block (only Middle level, so titles don't repeat)
-  const { atRisk, safe, ticker } = useMemo(() => {
-    if (!careers) return { atRisk: [], safe: [], ticker: [] }
-    const middle = careers.filter((c) => c.level === 'Middle')
-    const byAutomation = [...middle].sort((a, b) => b.automationPercent - a.automationPercent)
-    const byGrowth = [...middle].sort((a, b) => b.growthForecast - a.growthForecast)
-    return {
-      atRisk: byAutomation.slice(0, 3),
-      safe: byAutomation.slice(-3).reverse(),
-      ticker: [
-        ...byAutomation.slice(0, 5).map((c) => ({ tone: 'down', text: `${c.title}: AI can do ${c.automationPercent}%` })),
-        ...byGrowth.slice(0, 5).map((c) => ({ tone: 'up', text: `${c.title}: demand +${c.growthForecast}%` })),
-      ],
-    }
+  // most / least automatable professions (Middle level only, so titles don't repeat)
+  const { atRisk, safe } = useMemo(() => {
+    if (!careers) return { atRisk: [], safe: [] }
+    const sorted = careers.filter((c) => c.level === 'Middle').sort((a, b) => b.automationPercent - a.automationPercent)
+    return { atRisk: sorted.slice(0, 3), safe: sorted.slice(-3).reverse() }
   }, [careers])
 
   const automationOf = (category) => stats?.automationByCategory?.find(([name]) => name === category)?.[1]
@@ -35,60 +24,74 @@ export default function HomePage() {
     <section className="home">
       <div className="home-hero">
         <div className="hero-text">
-          <span className="sticker tilt-left">AI career check · 2026</span>
-          <h1>
-            Is AI coming for your job? <mark>Plan the move</mark> before it does.
-          </h1>
+          <p className="eyebrow accent">Career planning for the AI era</p>
+          <h1>Is AI coming for your job? Plan the move before it does.</h1>
           <p className="lead">
             See how much of a profession AI can already do, pick a safer one, compare it with your skills and follow a
             step-by-step plan until you are ready to switch.
           </p>
           <div className="home-links">
-            <Link to="/careers?sort=risk" className="btn big">Find safer careers →</Link>
+            <Link to="/careers?sort=risk" className="btn">Find safer careers</Link>
             {user ? (
-              <Link to="/skills" className="btn ghost big">My skills</Link>
+              <Link to="/skills" className="btn ghost">My skills</Link>
             ) : (
-              <Link to="/signup" className="btn ghost big">Create account</Link>
+              <Link to="/signup" className="btn ghost">Create account</Link>
             )}
           </div>
         </div>
-        <img src={heroImage} alt="A robot at a desk and a person climbing coloured steps towards a flag" className="hero-art" />
+
+        <div className="hero-collage">
+          <img src={photoOf('IT', 'Entry')} alt="Students writing code" />
+          <img src={photoOf('Healthcare', 'Entry')} alt="A nurse in a hospital" />
+          <img src={photoOf('Finance', 'Entry')} alt="A stock exchange trading floor" />
+          {stats?.avgAutomation != null && (
+            <div className="hero-stat">
+              <b>{stats.avgAutomation}%</b>
+              <span>of routine tasks AI can already do, on average across 120 careers</span>
+            </div>
+          )}
+        </div>
       </div>
 
-      <Ticker items={ticker} />
-
-      <h2 className="section-title">Pick a field</h2>
+      <div className="section-head">
+        <p className="eyebrow accent">Fields</p>
+        <h2>Pick a field</h2>
+      </div>
       <div className="category-grid">
-        {Object.entries(categoryTheme).map(([name, theme]) => (
-          <Link
-            key={name}
-            to={`/careers?category=${encodeURIComponent(name)}&sort=risk`}
-            className="category-tile"
-            style={{ background: theme.color, color: theme.text }}
-          >
-            <img src={theme.image} alt="" loading="lazy" />
-            <span className="tile-name">{name}</span>
-            {automationOf(name) != null && <span className="tile-stat">AI can do ~{automationOf(name)}%</span>}
+        {CATEGORY_NAMES.map((name) => (
+          <Link key={name} to={`/careers?category=${encodeURIComponent(name)}&sort=risk`} className="category-tile">
+            <img src={photoOf(name, 'Middle')} alt="" loading="lazy" />
+            <span className="tile-text">
+              <b>{name}</b>
+              {automationOf(name) != null && <span>AI can do ~{automationOf(name)}%</span>}
+            </span>
           </Link>
         ))}
       </div>
 
       {atRisk.length > 0 && (
-        <div className="duel">
-          <div className="duel-side danger">
-            <h2>Danger zone</h2>
-            <p className="muted">Most of the routine work here can already be automated.</p>
-            {atRisk.map((c) => <DuelRow key={c.id} career={c} />)}
+        <>
+          <div className="section-head">
+            <p className="eyebrow accent">Compare</p>
+            <h2>Most and least automatable</h2>
           </div>
-          <div className="duel-vs" aria-hidden="true">VS</div>
-          <div className="duel-side safe">
-            <h2>Safe harbour</h2>
-            <p className="muted">Work that still needs hands, judgement and people.</p>
-            {safe.map((c) => <DuelRow key={c.id} career={c} />)}
+          <div className="compare">
+            <div className="compare-col">
+              <h3>Most at risk</h3>
+              {atRisk.map((c) => <CompareRow key={c.id} career={c} />)}
+            </div>
+            <div className="compare-col dark">
+              <h3>Safest</h3>
+              {safe.map((c) => <CompareRow key={c.id} career={c} />)}
+            </div>
           </div>
-        </div>
+        </>
       )}
 
+      <div className="section-head">
+        <p className="eyebrow accent">How it works</p>
+        <h2>Three steps</h2>
+      </div>
       <ol className="how">
         <li>
           <b>Check the risk</b>
@@ -107,16 +110,17 @@ export default function HomePage() {
   )
 }
 
-function DuelRow({ career }) {
+function CompareRow({ career }) {
   return (
-    <Link to={`/careers/${career.id}`} className="duel-row">
-      <RiskGauge value={career.automationPercent} size={92} label="AI" />
-      <span>
+    <Link to={`/careers/${career.id}`} className="compare-row">
+      <img src={photoOf(career.category, career.level)} alt="" loading="lazy" />
+      <span className="compare-name">
         <b>{career.title}</b>
-        <span className="muted small">
+        <span className="small">
           {career.category} · demand {career.growthForecast >= 0 ? '+' : ''}{career.growthForecast}%
         </span>
       </span>
+      <RiskGauge value={career.automationPercent} size={76} label="AI" />
     </Link>
   )
 }
