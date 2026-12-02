@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
+<rect width="400" height="260" fill="#c8e05a"/>
+<circle cx="350" cy="40" r="70" fill="#fbf8f1" opacity=".14"/>
+<circle cx="30" cy="250" r="50" fill="#18181b" opacity=".08"/>
+
+<path d="M200 90 C170 74 120 70 70 78 V206 C120 198 170 202 200 218 Z" fill="#fbf8f1" stroke="#18181b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M200 90 C230 74 280 70 330 78 V206 C280 198 230 202 200 218 Z" fill="#fbf8f1" stroke="#18181b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="90" y1="104" x2="180" y2="108" stroke="#18181b" stroke-width="2" opacity=".35"/><line x1="220" y1="108" x2="310" y2="104" stroke="#18181b" stroke-width="2" opacity=".35"/><line x1="90" y1="122" x2="180" y2="126" stroke="#18181b" stroke-width="2" opacity=".35"/><line x1="220" y1="126" x2="310" y2="122" stroke="#18181b" stroke-width="2" opacity=".35"/><line x1="90" y1="140" x2="180" y2="144" stroke="#18181b" stroke-width="2" opacity=".35"/><line x1="220" y1="144" x2="310" y2="140" stroke="#18181b" stroke-width="2" opacity=".35"/><line x1="90" y1="158" x2="180" y2="162" stroke="#18181b" stroke-width="2" opacity=".35"/><line x1="220" y1="162" x2="310" y2="158" stroke="#18181b" stroke-width="2" opacity=".35"/><line x1="90" y1="176" x2="180" y2="180" stroke="#18181b" stroke-width="2" opacity=".35"/><line x1="220" y1="180" x2="310" y2="176" stroke="#18181b" stroke-width="2" opacity=".35"/>
+<path d="M200 20 L270 44 L200 68 L130 44 Z" fill="#18181b"/><path d="M160 56 v22 q40 18 80 0 v-22" fill="#18181b"/>
+<line x1="262" y1="46" x2="262" y2="80" stroke="#f2b134" stroke-width="4"/><circle cx="262" cy="84" r="6" fill="#f2b134"/>
+<circle cx="348" cy="196" r="26" fill="#e85d3f" stroke="#18181b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M348 170 q4 -14 16 -16" fill="none" stroke="#18181b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M352 168 q14 -8 20 4 q-12 6 -20 -4" fill="#1f8a70" stroke="#18181b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="rotate(-12 54 52)"><rect x="24" y="30" width="62" height="44" rx="6" fill="#2f5bd3" stroke="#18181b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><text x="55" y="61" font-family="Arial,sans-serif" font-size="22" font-weight="800" text-anchor="middle" fill="#fbf8f1">A+</text></g>
+
+</svg>

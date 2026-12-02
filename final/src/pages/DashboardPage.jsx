@@ -8,6 +8,9 @@ import StatCard from '../components/StatCard'
 import Breakdown from '../components/Breakdown'
 import StatusMessage from '../components/StatusMessage'
 import { LEVELS } from '../constants'
+import { themeOf } from '../categoryTheme'
+
+const riskColor = { Low: '#1f8a70', Medium: '#f2b134', High: '#e85d3f' }
 
 export default function DashboardPage() {
   const { user } = useAuth()
@@ -71,10 +74,11 @@ export default function DashboardPage() {
               rows={stats.automationByCategory}
               max={100}
               suffix="%"
+              colorFor={(category) => themeOf(category).color}
               linkFor={(category) => link({ category, sort: 'risk' })}
             />
-            <Breakdown title="Careers by AI risk" rows={stats.byRisk} linkFor={(aiRisk) => link({ aiRisk })} />
-            <Breakdown title="Careers by demand" rows={stats.byDemand} linkFor={(demand) => link({ demand })} />
+            <Breakdown title="Careers by AI risk" rows={stats.byRisk} colorFor={(r) => riskColor[r]} linkFor={(aiRisk) => link({ aiRisk })} />
+            <Breakdown title="Careers by demand" rows={stats.byDemand} colorFor={(d) => ({ High: '#1f8a70', Medium: '#2f5bd3', Low: '#e85d3f' })[d]} linkFor={(demand) => link({ demand })} />
             {user ? (
               <Breakdown title="My plans by status" rows={stats.plansByStatus} />
             ) : (

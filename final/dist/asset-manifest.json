@@ -13,8 +13,8 @@
       "_jsx-runtime-BYnE9I3b.js"
     ]
   },
-  "_FavoriteButton-C1dBaSOQ.js": {
-    "file": "assets/FavoriteButton-C1dBaSOQ.js",
+  "_FavoriteButton-DFpBhU9l.js": {
+    "file": "assets/FavoriteButton-DFpBhU9l.js",
     "name": "FavoriteButton",
     "imports": [
       "_jsx-runtime-BYnE9I3b.js",
@@ -28,8 +28,8 @@
       "_jsx-runtime-BYnE9I3b.js"
     ]
   },
-  "_PlanCard-DWQREuJx.js": {
-    "file": "assets/PlanCard-DWQREuJx.js",
+  "_PlanCard-DAZzLLhJ.js": {
+    "file": "assets/PlanCard-DAZzLLhJ.js",
     "name": "PlanCard",
     "imports": [
       "_jsx-runtime-BYnE9I3b.js",
@@ -51,23 +51,16 @@
     "file": "assets/jsx-runtime-BYnE9I3b.js",
     "name": "jsx-runtime"
   },
-  "_useCareers-Dk6JJuAD.js": {
-    "file": "assets/useCareers-Dk6JJuAD.js",
-    "name": "useCareers",
-    "imports": [
-      "_jsx-runtime-BYnE9I3b.js"
-    ]
-  },
-  "_usePlans-Dz4Hl0J_.js": {
-    "file": "assets/usePlans-Dz4Hl0J_.js",
+  "_usePlans-D0qvNb9P.js": {
+    "file": "assets/usePlans-D0qvNb9P.js",
     "name": "usePlans",
     "imports": [
       "_jsx-runtime-BYnE9I3b.js",
       "index.html"
     ]
   },
-  "_useSkillProfiles-BrrVSR8I.js": {
-    "file": "assets/useSkillProfiles-BrrVSR8I.js",
+  "_useSkillProfiles-DPk-7qlY.js": {
+    "file": "assets/useSkillProfiles-DPk-7qlY.js",
     "name": "useSkillProfiles",
     "imports": [
       "_jsx-runtime-BYnE9I3b.js",
@@ -79,7 +72,7 @@
     "name": "validation"
   },
   "index.html": {
-    "file": "assets/index-rBXNguOt.js",
+    "file": "assets/index-B3myS-jk.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -98,8 +91,15 @@
       "src/pages/ProfilePage.jsx"
     ],
     "css": [
-      "assets/index-DuBATmEq.css"
+      "assets/index-DF6rUH9p.css"
+    ],
+    "assets": [
+      "assets/hero-DWT22MAJ.svg"
     ]
+  },
+  "src/assets/illustrations/hero.svg": {
+    "file": "assets/hero-DWT22MAJ.svg",
+    "src": "src/assets/illustrations/hero.svg"
   },
   "src/pages/AboutPage.jsx": {
     "file": "assets/AboutPage-B4ifondo.js",
@@ -111,53 +111,50 @@
     ]
   },
   "src/pages/CareerDetailsPage.jsx": {
-    "file": "assets/CareerDetailsPage-B_ubxozY.js",
+    "file": "assets/CareerDetailsPage-DzyeCGnm.js",
     "name": "CareerDetailsPage",
     "src": "src/pages/CareerDetailsPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-BYnE9I3b.js",
-      "_useCareers-Dk6JJuAD.js",
       "index.html",
       "_Badge-Rl7kvFes.js",
-      "_FavoriteButton-C1dBaSOQ.js",
-      "_useSkillProfiles-BrrVSR8I.js",
-      "_usePlans-Dz4Hl0J_.js",
+      "_FavoriteButton-DFpBhU9l.js",
+      "_useSkillProfiles-DPk-7qlY.js",
+      "_usePlans-D0qvNb9P.js",
       "_Alert-M5RLT9Cs.js",
-      "_PlanCard-DWQREuJx.js"
+      "_PlanCard-DAZzLLhJ.js"
     ]
   },
   "src/pages/CareersPage.jsx": {
-    "file": "assets/CareersPage-DZEUW1J8.js",
+    "file": "assets/CareersPage-DfXgXZ-f.js",
     "name": "CareersPage",
     "src": "src/pages/CareersPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-BYnE9I3b.js",
-      "_useCareers-Dk6JJuAD.js",
-      "_usePlans-Dz4Hl0J_.js",
+      "index.html",
+      "_usePlans-D0qvNb9P.js",
       "_constants-X6Hw9Ncn.js",
       "_Badge-Rl7kvFes.js",
-      "_FavoriteButton-C1dBaSOQ.js",
-      "index.html"
+      "_FavoriteButton-DFpBhU9l.js"
     ]
   },
   "src/pages/DashboardPage.jsx": {
-    "file": "assets/DashboardPage-BDGsFEIE.js",
+    "file": "assets/DashboardPage-DEksW9FZ.js",
     "name": "DashboardPage",
     "src": "src/pages/DashboardPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-BYnE9I3b.js",
-      "_useCareers-Dk6JJuAD.js",
-      "_usePlans-Dz4Hl0J_.js",
       "index.html",
+      "_usePlans-D0qvNb9P.js",
       "_StatCard-BwOws1NW.js",
       "_constants-X6Hw9Ncn.js"
     ]
   },
   "src/pages/FavoritesPage.jsx": {
-    "file": "assets/FavoritesPage-DeUbPW7b.js",
+    "file": "assets/FavoritesPage-DqHZQC_v.js",
     "name": "FavoritesPage",
     "src": "src/pages/FavoritesPage.jsx",
     "isDynamicEntry": true,
@@ -167,7 +164,7 @@
     ]
   },
   "src/pages/LoginPage.jsx": {
-    "file": "assets/LoginPage-BUVBLUNy.js",
+    "file": "assets/LoginPage-1l-PUpcQ.js",
     "name": "LoginPage",
     "src": "src/pages/LoginPage.jsx",
     "isDynamicEntry": true,
@@ -179,21 +176,21 @@
     ]
   },
   "src/pages/ProfilePage.jsx": {
-    "file": "assets/ProfilePage-Dkz246k0.js",
+    "file": "assets/ProfilePage-BqsJsGN5.js",
     "name": "ProfilePage",
     "src": "src/pages/ProfilePage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-BYnE9I3b.js",
       "index.html",
-      "_usePlans-Dz4Hl0J_.js",
-      "_useSkillProfiles-BrrVSR8I.js",
+      "_usePlans-D0qvNb9P.js",
+      "_useSkillProfiles-DPk-7qlY.js",
       "_StatCard-BwOws1NW.js",
-      "_PlanCard-DWQREuJx.js"
+      "_PlanCard-DAZzLLhJ.js"
     ]
   },
   "src/pages/SignupPage.jsx": {
-    "file": "assets/SignupPage-DIWwb1zD.js",
+    "file": "assets/SignupPage-CDis1p3D.js",
     "name": "SignupPage",
     "src": "src/pages/SignupPage.jsx",
     "isDynamicEntry": true,
@@ -206,13 +203,13 @@
     ]
   },
   "src/pages/SkillProfilesPage.jsx": {
-    "file": "assets/SkillProfilesPage-BlAlujh6.js",
+    "file": "assets/SkillProfilesPage-_O9utyn-.js",
     "name": "SkillProfilesPage",
     "src": "src/pages/SkillProfilesPage.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-BYnE9I3b.js",
-      "_useSkillProfiles-BrrVSR8I.js",
+      "_useSkillProfiles-DPk-7qlY.js",
       "_FormField-Bd9MlFB9.js",
       "_validation-yYQhqC2n.js",
       "index.html",

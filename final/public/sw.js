@@ -10,7 +10,7 @@
  * Cache invalidation: change VERSION on every deploy -> on activate old caches are deleted.
  * Firebase / Google requests are never cached (Firestore has its own offline cache).
  */
-const VERSION = 'v2'
+const VERSION = 'v3'
 const SHELL = 'final-shell-' + VERSION
 const DATA = 'final-data-' + VERSION
 const STATIC = 'final-static-' + VERSION

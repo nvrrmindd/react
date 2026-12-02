@@ -4,6 +4,8 @@ import StatusMessage from '../components/StatusMessage'
 import Badge from '../components/Badge'
 import FavoriteButton from '../components/FavoriteButton'
 import PlanPanel from '../components/PlanPanel'
+import RiskGauge from '../components/RiskGauge'
+import { themeOf } from '../categoryTheme'
 
 export default function CareerDetailsPage() {
   const { id } = useParams()
@@ -24,6 +26,7 @@ export default function CareerDetailsPage() {
   if (loading || !career) return <StatusMessage type="loading" text="Loading career…" />
 
   const growth = `${career.growthForecast > 0 ? '+' : ''}${career.growthForecast}%`
+  const theme = themeOf(career.category)
 
   return (
     <section>
@@ -34,9 +37,23 @@ export default function CareerDetailsPage() {
 
       <div className="detail-layout">
         <article className="detail">
-          <p className="eyebrow">{career.category} · {career.level}</p>
-          <h1>{career.title}</h1>
-          <p className="salary big">${career.salary.toLocaleString()} <span className="muted">/ month</span></p>
+          <header className="detail-banner" style={{ background: theme.color, color: theme.text }}>
+            <div>
+              <p className="eyebrow">{career.category} · {career.level}</p>
+              <h1>{career.title}</h1>
+              <p className="salary big">${career.salary.toLocaleString()} / month</p>
+            </div>
+            <img src={theme.image} alt="" />
+          </header>
+
+          <div className="detail-gauge">
+            <RiskGauge value={career.automationPercent} size={200} />
+            <p>
+              <Badge type={`risk-${career.aiRisk}`}>{career.aiRisk} AI risk</Badge>
+              <br />
+              Demand in 5 years: <b className={career.growthForecast >= 0 ? 'up' : 'down'}>{growth}</b>
+            </p>
+          </div>
 
           <dl className="facts">
             <div><dt>AI risk</dt><dd><Badge type={`risk-${career.aiRisk}`}>{career.aiRisk}</Badge></dd></div>

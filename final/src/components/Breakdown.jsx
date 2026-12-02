@@ -5,7 +5,7 @@ import { Link } from 'react-router'
  * linkFor(name) -> clicking a row opens the filtered list.
  * max/suffix let the same component show counts or percents.
  */
-export default function Breakdown({ title, note, rows, linkFor, max, suffix = '' }) {
+export default function Breakdown({ title, note, rows, linkFor, max, suffix = '', colorFor }) {
   const top = max ?? Math.max(...rows.map(([, value]) => value), 1)
   return (
     <div className="breakdown">
@@ -16,7 +16,7 @@ export default function Breakdown({ title, note, rows, linkFor, max, suffix = ''
         <div key={name} className="bar-row">
           <span className="bar-label">{linkFor ? <Link to={linkFor(name)}>{name}</Link> : name}</span>
           <div className="bar">
-            <div className="bar-fill" style={{ width: `${(value / top) * 100}%` }} />
+            <div className="bar-fill" style={{ width: `${(value / top) * 100}%`, background: colorFor?.(name) }} />
           </div>
           <span className="bar-count">{value}{suffix}</span>
         </div>

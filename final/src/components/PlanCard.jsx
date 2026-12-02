@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import Badge from './Badge'
 import ProgressBar from './ProgressBar'
+import SkillPath from './SkillPath'
 
 /** One transition plan: progress + checklist of skills to learn. Used on the career page and profile. */
 export default function PlanCard({ plan, onToggle, onDelete, compact = false }) {
@@ -35,9 +36,9 @@ export default function PlanCard({ plan, onToggle, onDelete, compact = false }) 
       {compact && <Badge type={`status-${plan.status.replace(' ', '')}`}>{plan.status}</Badge>}
 
       <ProgressBar value={plan.readiness} label="Readiness" />
+      <SkillPath from={plan.profileTitle} to={plan.careerTitle} haveSkills={plan.haveSkills} steps={plan.steps} />
       <p className="small muted">
         {plan.weeksLeft > 0 ? `About ${plan.weeksLeft} weeks left` : 'Nothing left to learn'}
-        {plan.haveSkills.length > 0 && ` · already have: ${plan.haveSkills.join(', ')}`}
       </p>
 
       {plan.steps.length > 0 && (

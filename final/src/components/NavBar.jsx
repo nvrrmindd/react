@@ -24,7 +24,8 @@ export default function NavBar() {
     <header className="header">
       <div className="container header-inner">
         <Link to="/" className="logo">
-          SkillShift<span>career planning for the AI era</span>
+          <span className="logo-mark" aria-hidden="true"><i /><i /><i /></span>
+          SkillShift<span className="logo-tag">career planning for the AI era</span>
         </Link>
         <button
           className="menu-toggle"

@@ -164,7 +164,8 @@ The formulas live in `src/services/planning.js` (pure functions):
 - Profile page: account info, counters, all plans
 - Dashboard: 5 statistics + 4 breakdowns + top 5 list, level filter, rows link to the filtered list
 - PWA: manifest, service worker, pre-cached app shell and all chunks, network-first data, cache-first assets, versioned cache cleanup, update button, offline page, online/offline indicator, Firestore offline cache
-- Responsive layout (mobile menu), accessible forms (labels, `aria-invalid`, error text)
+- Poster-style design: hand-drawn SVG illustration and colour for each field, risk gauge, scrolling facts ticker, "Danger zone vs Safe harbour", skill path for plans
+- Responsive layout (mobile menu), accessible forms (labels, `aria-invalid`, error text), `prefers-reduced-motion` support
 
 Custom hooks: `useFetch`, `useCareers`/`useCareer`/`useAllCareers`, `useDebounce`, `useCareerFilters`,
 `useSkillProfiles`, `usePlans`, `useFavorites`, `useDashboardStats`, `useOnlineStatus`.

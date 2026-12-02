@@ -61,9 +61,14 @@ export default function SkillProfilesPage() {
 
       <div className="grid">
         {profiles.map((p) => (
-          <article key={p.id} className="card static">
-            <p className="eyebrow">{p.currentRole || 'Current job not set'}</p>
-            <h3>{p.title}</h3>
+          <article key={p.id} className="card static profile-card">
+            <div className="profile-card-head">
+              <span className="initial" aria-hidden="true">{p.title[0].toUpperCase()}</span>
+              <div>
+                <p className="eyebrow">{p.currentRole || 'Current job not set'}</p>
+                <h3>{p.title}</h3>
+              </div>
+            </div>
             <p className="muted small">
               {p.experienceYears} years of experience · {p.hoursPerWeek} h/week for learning
             </p>

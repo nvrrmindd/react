@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
+<rect width="400" height="260" fill="#7cc6a4"/>
+<circle cx="350" cy="40" r="70" fill="#fbf8f1" opacity=".14"/>
+<circle cx="30" cy="250" r="50" fill="#18181b" opacity=".08"/>
+
+<path d="M200 220 C120 170 80 130 80 92 C80 62 104 42 132 42 C160 42 182 58 200 84 C218 58 240 42 268 42 C296 42 320 62 320 92 C320 130 280 170 200 220 Z" fill="#fbf8f1" stroke="#18181b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="40,128 120,128 140,96 164,164 188,108 206,140 222,128 360,128" fill="none" stroke="#e85d3f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="336" cy="200" r="30" fill="#e85d3f" stroke="#18181b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="330" y="182" width="12" height="36" fill="#fbf8f1"/><rect x="318" y="194" width="36" height="12" fill="#fbf8f1"/>
+<g transform="rotate(-30 70 200)"><rect x="40" y="188" width="60" height="26" rx="13" fill="#fbf8f1" stroke="#18181b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M70 188 h17 a13 13 0 0 1 0 26 h-17 z" fill="#2f5bd3" stroke="#18181b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>
+
+</svg>
