@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-BYnE9I3b.js";var t=e();function n({type:e=`success`,children:n,onClose:r}){return n?(0,t.jsxs)(`div`,{className:`alert alert-${e}`,role:e===`error`?`alert`:`status`,children:[(0,t.jsx)(`span`,{children:n}),r&&(0,t.jsx)(`button`,{className:`alert-close`,onClick:r,"aria-label":`Close message`,children:`×`})]}):null}export{n as t};

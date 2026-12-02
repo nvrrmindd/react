@@ -1,0 +1,233 @@
+{
+  "_Alert-M5RLT9Cs.js": {
+    "file": "assets/Alert-M5RLT9Cs.js",
+    "name": "Alert",
+    "imports": [
+      "_jsx-runtime-BYnE9I3b.js"
+    ]
+  },
+  "_ApplyPanel-DnP-1UPl.js": {
+    "file": "assets/ApplyPanel-DnP-1UPl.js",
+    "name": "ApplyPanel",
+    "imports": [
+      "_jsx-runtime-BYnE9I3b.js",
+      "index.html",
+      "_useResumes-rAZrA1u0.js",
+      "_useApplications-BNwLwGa2.js",
+      "_Alert-M5RLT9Cs.js",
+      "_Badge-Rl7kvFes.js"
+    ]
+  },
+  "_Badge-Rl7kvFes.js": {
+    "file": "assets/Badge-Rl7kvFes.js",
+    "name": "Badge",
+    "imports": [
+      "_jsx-runtime-BYnE9I3b.js"
+    ]
+  },
+  "_FavoriteButton-pF_HiN0-.js": {
+    "file": "assets/FavoriteButton-pF_HiN0-.js",
+    "name": "FavoriteButton",
+    "imports": [
+      "_jsx-runtime-BYnE9I3b.js",
+      "index.html"
+    ]
+  },
+  "_FormField-Bd9MlFB9.js": {
+    "file": "assets/FormField-Bd9MlFB9.js",
+    "name": "FormField",
+    "imports": [
+      "_jsx-runtime-BYnE9I3b.js"
+    ]
+  },
+  "_StatCard-BwOws1NW.js": {
+    "file": "assets/StatCard-BwOws1NW.js",
+    "name": "StatCard",
+    "imports": [
+      "_jsx-runtime-BYnE9I3b.js"
+    ]
+  },
+  "_constants-FXxFUc6H.js": {
+    "file": "assets/constants-FXxFUc6H.js",
+    "name": "constants"
+  },
+  "_jsx-runtime-BYnE9I3b.js": {
+    "file": "assets/jsx-runtime-BYnE9I3b.js",
+    "name": "jsx-runtime"
+  },
+  "_useApplications-BNwLwGa2.js": {
+    "file": "assets/useApplications-BNwLwGa2.js",
+    "name": "useApplications",
+    "imports": [
+      "_jsx-runtime-BYnE9I3b.js",
+      "index.html"
+    ]
+  },
+  "_useJobs-CpyQ1snf.js": {
+    "file": "assets/useJobs-CpyQ1snf.js",
+    "name": "useJobs",
+    "imports": [
+      "_jsx-runtime-BYnE9I3b.js"
+    ]
+  },
+  "_useResumes-rAZrA1u0.js": {
+    "file": "assets/useResumes-rAZrA1u0.js",
+    "name": "useResumes",
+    "imports": [
+      "_jsx-runtime-BYnE9I3b.js",
+      "index.html"
+    ]
+  },
+  "_validation-DwwxkOeD.js": {
+    "file": "assets/validation-DwwxkOeD.js",
+    "name": "validation"
+  },
+  "index.html": {
+    "file": "assets/index-BW80GfOn.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "imports": [
+      "_jsx-runtime-BYnE9I3b.js"
+    ],
+    "dynamicImports": [
+      "src/pages/AboutPage.jsx",
+      "src/pages/LoginPage.jsx",
+      "src/pages/SignupPage.jsx",
+      "src/pages/JobsPage.jsx",
+      "src/pages/JobDetailsPage.jsx",
+      "src/pages/DashboardPage.jsx",
+      "src/pages/ResumesPage.jsx",
+      "src/pages/FavoritesPage.jsx",
+      "src/pages/ProfilePage.jsx"
+    ],
+    "css": [
+      "assets/index-DWsoyX09.css"
+    ],
+    "assets": [
+      "assets/hero-BexsMyCB.jpg"
+    ]
+  },
+  "src/assets/hero.jpg": {
+    "file": "assets/hero-BexsMyCB.jpg",
+    "src": "src/assets/hero.jpg"
+  },
+  "src/pages/AboutPage.jsx": {
+    "file": "assets/AboutPage-DCED6UQV.js",
+    "name": "AboutPage",
+    "src": "src/pages/AboutPage.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-BYnE9I3b.js"
+    ]
+  },
+  "src/pages/DashboardPage.jsx": {
+    "file": "assets/DashboardPage-CQcvgljt.js",
+    "name": "DashboardPage",
+    "src": "src/pages/DashboardPage.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-BYnE9I3b.js",
+      "_useJobs-CpyQ1snf.js",
+      "_useApplications-BNwLwGa2.js",
+      "index.html",
+      "_StatCard-BwOws1NW.js",
+      "_constants-FXxFUc6H.js"
+    ]
+  },
+  "src/pages/FavoritesPage.jsx": {
+    "file": "assets/FavoritesPage-rrFicS2w.js",
+    "name": "FavoritesPage",
+    "src": "src/pages/FavoritesPage.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-BYnE9I3b.js",
+      "index.html"
+    ]
+  },
+  "src/pages/JobDetailsPage.jsx": {
+    "file": "assets/JobDetailsPage-D3fLdPhT.js",
+    "name": "JobDetailsPage",
+    "src": "src/pages/JobDetailsPage.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-BYnE9I3b.js",
+      "_useJobs-CpyQ1snf.js",
+      "index.html",
+      "_Badge-Rl7kvFes.js",
+      "_FavoriteButton-pF_HiN0-.js",
+      "_ApplyPanel-DnP-1UPl.js"
+    ]
+  },
+  "src/pages/JobsPage.jsx": {
+    "file": "assets/JobsPage-fMgXu3AK.js",
+    "name": "JobsPage",
+    "src": "src/pages/JobsPage.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-BYnE9I3b.js",
+      "_useJobs-CpyQ1snf.js",
+      "_useApplications-BNwLwGa2.js",
+      "_constants-FXxFUc6H.js",
+      "_Badge-Rl7kvFes.js",
+      "_FavoriteButton-pF_HiN0-.js",
+      "index.html"
+    ]
+  },
+  "src/pages/LoginPage.jsx": {
+    "file": "assets/LoginPage-BtvM0MQz.js",
+    "name": "LoginPage",
+    "src": "src/pages/LoginPage.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-BYnE9I3b.js",
+      "index.html",
+      "_FormField-Bd9MlFB9.js",
+      "_Alert-M5RLT9Cs.js"
+    ]
+  },
+  "src/pages/ProfilePage.jsx": {
+    "file": "assets/ProfilePage-BdCTOx6x.js",
+    "name": "ProfilePage",
+    "src": "src/pages/ProfilePage.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-BYnE9I3b.js",
+      "index.html",
+      "_useApplications-BNwLwGa2.js",
+      "_useResumes-rAZrA1u0.js",
+      "_StatCard-BwOws1NW.js",
+      "_Badge-Rl7kvFes.js",
+      "_ApplyPanel-DnP-1UPl.js"
+    ]
+  },
+  "src/pages/ResumesPage.jsx": {
+    "file": "assets/ResumesPage-Cb5xBS5v.js",
+    "name": "ResumesPage",
+    "src": "src/pages/ResumesPage.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-BYnE9I3b.js",
+      "_useResumes-rAZrA1u0.js",
+      "_FormField-Bd9MlFB9.js",
+      "_constants-FXxFUc6H.js",
+      "_validation-DwwxkOeD.js",
+      "index.html",
+      "_Alert-M5RLT9Cs.js",
+      "_Badge-Rl7kvFes.js"
+    ]
+  },
+  "src/pages/SignupPage.jsx": {
+    "file": "assets/SignupPage-5mUx5Ea4.js",
+    "name": "SignupPage",
+    "src": "src/pages/SignupPage.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-BYnE9I3b.js",
+      "index.html",
+      "_FormField-Bd9MlFB9.js",
+      "_Alert-M5RLT9Cs.js",
+      "_validation-DwwxkOeD.js"
+    ]
+  }
+}

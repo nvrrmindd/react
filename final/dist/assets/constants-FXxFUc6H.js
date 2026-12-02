@@ -1,0 +1,1 @@
+var e=[`Junior`,`Middle`,`Senior`],t=[`Low`,`Medium`,`High`],n=[`Almaty`,`Astana`,`Shymkent`,`Remote`,`Berlin`,`Dubai`],r=[`Full-time`,`Part-time`,`Contract`],i=[6,9,12,24],a=[[`newest`,`Newest first`],[`salary-desc`,`Salary: high → low`],[`salary-asc`,`Salary: low → high`],[`title`,`Title A → Z`],[`risk`,`Safest from AI first`]];export{a,t as i,e as n,r as o,i as r,n as t};

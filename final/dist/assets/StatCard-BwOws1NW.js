@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-BYnE9I3b.js";var t=e();function n({label:e,value:n,children:r}){return(0,t.jsxs)(`div`,{className:`stat`,children:[(0,t.jsx)(`p`,{className:`muted small`,children:e}),(0,t.jsx)(`p`,{className:`stat-value`,children:n}),r]})}export{n as t};
