@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { useAuth } from '../context/AuthContext'
 import useFavorites from '../hooks/useFavorites'
+import useTheme from '../hooks/useTheme'
 
 const links = [
   { to: '/', label: 'Home', end: true },
@@ -15,6 +16,7 @@ const links = [
 export default function NavBar() {
   const { user, loading, logout } = useAuth()
   const { count } = useFavorites()
+  const { theme, toggleTheme } = useTheme()
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
 
@@ -43,6 +45,9 @@ export default function NavBar() {
               {link.to === '/favorites' && count > 0 && <span className="counter">{count}</span>}
             </NavLink>
           ))}
+          <button className="nav-btn" type="button" onClick={toggleTheme} aria-label="Switch theme">
+            {theme === 'light' ? 'Dark' : 'Light'}
+          </button>
           {loading ? null : user ? (
             <>
               <NavLink to="/profile" className="nav-btn login" title={user.email}>

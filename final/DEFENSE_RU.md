@@ -44,7 +44,7 @@
     открывается отфильтрованный список.
 12. **Logout → Login**: профили, планы и сохранённые на месте (Firestore).
 13. **PWA**: в Chrome значок «Установить» в адресной строке. DevTools → Application → Manifest / Service Workers /
-    Cache Storage (`final-shell-v6`, `final-data-v6`). Network → Offline: индикатор «Offline», страницы открываются,
+    Cache Storage (`final-shell-v7`, `final-data-v7`). Network → Offline: индикатор «Offline», страницы открываются,
     список профессий и профиль берутся из кэша. Включи сеть → «Online».
 
 ## 3. Архитектура
@@ -165,7 +165,7 @@ status     = 100% → Ready, хотя бы один шаг done → In progress,
 - **Регистрация**: `components/PwaStatus.jsx` → `navigator.serviceWorker.register('sw.js')`.
 - **install**: кладёт в кэш app shell (index.html, manifest, иконки, careers.json) и **все JS/CSS-чанки** из
   `asset-manifest.json` (его генерирует Vite). Поэтому ленивые страницы тоже работают офлайн.
-- **activate**: удаляет кэши со старой `VERSION` — это **инвалидация кэша**. Сейчас `v6`: при каждом большом обновлении
+- **activate**: удаляет кэши со старой `VERSION` — это **инвалидация кэша**. Сейчас `v7`: при каждом большом обновлении
   (смена темы, новый дизайн) я поднимал версию, и старые кэши удалялись. Новый SW ждёт, появляется кнопка «Update», дальше `skipWaiting()` и перезагрузка.
 - **Стратегии**:
   - навигация: сначала сеть, офлайн — закэшированный `index.html`;
@@ -215,3 +215,34 @@ Trustable (`public/images/bg`, `body::before / ::after`, `opacity: .22`). Лог
 - Поменять формулу: например, 60 часов на навык — `HOURS_PER_SKILL` в `planning.js`.
 - Хук `useLocalStorage(key, initial)` или `useToggle`.
 - Новая статистика на дашборде: посчитать в `useDashboardStats` и вывести `<StatCard/>`.
+
+---
+
+## Смена темы (светлая / тёмная)
+
+**Что видно:** в шапке есть кнопка «Dark» / «Light». После нажатия меняются цвета всего сайта. Выбор запоминается, после перезагрузки тема остаётся.
+
+**Как устроено (3 части):**
+
+1. **Хук `src/hooks/useTheme.js`**
+   ```js
+   const [theme, setTheme] = useState(() => readJSON('theme', 'light'))   // начальное значение из localStorage
+   useEffect(() => {
+     document.documentElement.dataset.theme = theme   // <html data-theme="dark">
+     writeJSON('theme', theme)                         // сохранить выбор
+   }, [theme])
+   const toggleTheme = useCallback(() => setTheme(t => t === 'light' ? 'dark' : 'light'), [])
+   ```
+   - `useState(() => ...)` — ленивая инициализация: localStorage читается один раз, при первом рендере.
+   - `useEffect` — побочный эффект (меняем DOM вне React и пишем в хранилище), запускается при смене `theme`.
+   - `useCallback` — функция не пересоздаётся на каждом рендере.
+   - localStorage вызывается не напрямую, а через `services/storage.js` (по требованию: в UI-компонентах прямого доступа нет).
+
+2. **Кнопка в `NavBar.jsx`**: `const { theme, toggleTheme } = useTheme()` и `<button onClick={toggleTheme}>`.
+
+3. **CSS (`styles.css`)**: все цвета заданы переменными в `:root` (`--bg`, `--surface`, `--ink`, `--violet`…). Блок `[data-theme='dark'] { ... }` даёт им тёмные значения. Компоненты ничего не знают о теме: они используют `var(--bg)`, а браузер подставляет нужное значение.
+
+**Вопросы:**
+- *Почему не Context?* Тема нужна только кнопке в шапке, а сами цвета меняет CSS. Глобальное состояние React здесь не нужно: это настройка интерфейса, а переключение делает атрибут на `<html>`. Если бы теме понадобились другие компоненты, хук стоило бы обернуть в `ThemeContext`.
+- *Где хранится?* В localStorage под ключом `theme`. Это настройка этого браузера, поэтому в Firestore её не сохраняем.
+- *Почему CSS-переменные?* Тема переключается одной строкой (меняется атрибут), без перерисовки компонентов и без дублирования стилей.

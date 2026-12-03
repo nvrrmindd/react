@@ -162,7 +162,8 @@ The formulas live in `src/services/planning.js` (pure functions):
 - Dashboard: 5 statistics + 4 breakdowns + top 5 list, level filter, rows link to the filtered list
 - PWA: manifest, service worker, pre-cached app shell and all chunks, network-first data, cache-first assets, versioned cache cleanup, update button, offline page, online/offline indicator, Firestore offline cache
 - Design in the style of our Trustable project (lavender, plum, violet, serif headings, soft cards, translucent chrome shapes in the background); 24 freely licensed photos from Wikimedia Commons (credits on the About page)
+- Light / dark theme switch (`useTheme` hook + CSS variables, choice saved in localStorage)
 - Responsive layout (mobile menu), accessible forms (labels, `aria-invalid`, error text), `prefers-reduced-motion` support
 
 Custom hooks: `useFetch`, `useCareers`/`useCareer`/`useAllCareers`, `useDebounce`, `useCareerFilters`,
-`useSkillProfiles`, `usePlans`, `useFavorites`, `useDashboardStats`, `useOnlineStatus`.
+`useSkillProfiles`, `usePlans`, `useFavorites`, `useDashboardStats`, `useOnlineStatus`, `useTheme`.
