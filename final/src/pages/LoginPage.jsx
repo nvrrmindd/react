@@ -6,7 +6,7 @@ import Alert from '../components/Alert'
 import { photoOf } from '../categoryTheme'
 
 export default function LoginPage() {
-  const { user, login, loginWithGoogle } = useAuth()
+  const { user, login } = useAuth()
   const location = useLocation()
   const [form, setForm] = useState({ email: '', password: '' })
   const [error, setError] = useState('')
@@ -47,9 +47,6 @@ export default function LoginPage() {
         <Alert type="error">{error}</Alert>
         <button type="submit" className="btn" disabled={submitting}>
           {submitting ? 'Please wait…' : 'Log in'}
-        </button>
-        <button type="button" className="btn ghost" disabled={submitting} onClick={() => run(loginWithGoogle)}>
-          Continue with Google
         </button>
       </form>
       <p className="muted small">

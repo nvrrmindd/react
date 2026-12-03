@@ -113,7 +113,7 @@ useEffect(() => {
 
 ## 6. Аутентификация (`context/AuthContext.jsx`)
 
-- Firebase Auth: `createUserWithEmailAndPassword`, `signInWithEmailAndPassword`, `signInWithPopup` (Google), `signOut`.
+- Firebase Auth: `createUserWithEmailAndPassword`, `signInWithEmailAndPassword`, `signOut`.
 - **Сессия сохраняется**: Firebase хранит токен в IndexedDB, `onAuthStateChanged` восстанавливает user при старте.
   Пока ответа нет, `loading = true`, поэтому protected route не выкидывает на login при F5.
 - **Reactive**: `user` лежит в Context, все `useAuth()` перерисовываются при логине и логауте.

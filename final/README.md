@@ -33,10 +33,8 @@ npm run seed                   # (optional) regenerate public/api/careers.json
 ```
 
 Firebase console:
-1. Authentication: enable the **Email/Password** (and Google) providers, and add `nvrrmindd.github.io` to *Authorized domains*.
+1. Authentication: enable the **Email/Password** provider, and add `nvrrmindd.github.io` to *Authorized domains*.
 2. Firestore Database → **Rules**: paste `firestore.rules` → Publish.
-
-To test locally with emulators: `npx firebase emulators:start --only auth,firestore` and `VITE_USE_EMULATORS=true`.
 
 ### Environment variables
 
@@ -48,7 +46,6 @@ To test locally with emulators: `npx firebase emulators:start --only auth,firest
 | `VITE_FIREBASE_STORAGE_BUCKET` | storage bucket |
 | `VITE_FIREBASE_MESSAGING_SENDER_ID` | sender id |
 | `VITE_FIREBASE_APP_ID` | app id |
-| `VITE_USE_EMULATORS` | optional, `true` = use local Firebase emulators |
 
 ### Deployment
 
@@ -157,7 +154,7 @@ The formulas live in `src/services/planning.js` (pure functions):
 - Search with debounce (400 ms), 6 filters, 5 sort options, pagination with page size, everything synced to the URL with `useSearchParams` (survives refresh and Back/Forward)
 - No duplicate requests (request key + 60 s in-memory cache); stale and out-of-order responses ignored (AbortController + `ignore` flag)
 - Loading, error (with retry), empty and invalid-id states
-- Firebase Auth: sign up (email check, password ≥ 8 characters with a number and a special character, confirmation), log in, Google, log out, persistent session, user shown in the navbar
+- Firebase Auth: sign up (email check, password ≥ 8 characters with a number and a special character, confirmation), log in, log out, persistent session, user shown in the navbar
 - Skill profiles CRUD with validation, success and error messages, live updates
 - Transition plan: preview before saving, checklist, recalculated readiness, weeks and status, visible on the career card, details page, profile and dashboard
 - Saved careers with notes (guest → localStorage, user → Firestore, merged on login)

@@ -1,10 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import {
   createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword,
-  signInWithPopup, signOut, updateProfile,
+  signOut, updateProfile,
 } from 'firebase/auth'
-import { auth, googleProvider } from '../services/firebase'
-import { saveUserProfile } from '../services/usersService'
+import { auth } from '../services/firebase'
 
 const AuthContext = createContext(null)
 
@@ -17,16 +16,10 @@ const errorMessages = {
   'auth/weak-password': 'Password is too weak.',
   'auth/too-many-requests': 'Too many attempts. Try again later.',
   'auth/network-request-failed': 'No internet connection.',
-  'auth/popup-closed-by-user': 'The Google sign-in window was closed.',
 }
 
 export function getAuthErrorMessage(error) {
   return errorMessages[error.code] || 'Something went wrong. Please try again.'
-}
-
-function remember(user) {
-  // not awaited: profile write must not block login (it is also queued offline)
-  saveUserProfile(user).catch((e) => console.error('Profile not saved', e))
 }
 
 export function AuthProvider({ children }) {
@@ -46,24 +39,17 @@ export function AuthProvider({ children }) {
     const { user: created } = await createUserWithEmailAndPassword(auth, email, password)
     if (name) await updateProfile(created, { displayName: name })
     setUser({ ...created, displayName: name }) // show the name immediately
-    remember(created)
   }, [])
 
   const login = useCallback(async (email, password) => {
-    const result = await signInWithEmailAndPassword(auth, email, password)
-    remember(result.user)
-  }, [])
-
-  const loginWithGoogle = useCallback(async () => {
-    const result = await signInWithPopup(auth, googleProvider)
-    remember(result.user)
+    await signInWithEmailAndPassword(auth, email, password)
   }, [])
 
   const logout = useCallback(() => signOut(auth), [])
 
   const value = useMemo(
-    () => ({ user, loading, signup, login, loginWithGoogle, logout }),
-    [user, loading, signup, login, loginWithGoogle, logout]
+    () => ({ user, loading, signup, login, logout }),
+    [user, loading, signup, login, logout]
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
