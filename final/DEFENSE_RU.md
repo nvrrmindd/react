@@ -44,7 +44,7 @@
     открывается отфильтрованный список.
 12. **Logout → Login**: профили, планы и сохранённые на месте (Firestore).
 13. **PWA**: в Chrome значок «Установить» в адресной строке. DevTools → Application → Manifest / Service Workers /
-    Cache Storage (`final-shell-v4`, `final-data-v4`). Network → Offline: индикатор «Offline», страницы открываются,
+    Cache Storage (`final-shell-v6`, `final-data-v6`). Network → Offline: индикатор «Offline», страницы открываются,
     список профессий и профиль берутся из кэша. Включи сеть → «Online».
 
 ## 3. Архитектура
@@ -165,7 +165,7 @@ status     = 100% → Ready, хотя бы один шаг done → In progress,
 - **Регистрация**: `components/PwaStatus.jsx` → `navigator.serviceWorker.register('sw.js')`.
 - **install**: кладёт в кэш app shell (index.html, manifest, иконки, careers.json) и **все JS/CSS-чанки** из
   `asset-manifest.json` (его генерирует Vite). Поэтому ленивые страницы тоже работают офлайн.
-- **activate**: удаляет кэши со старой `VERSION` — это **инвалидация кэша**. Сейчас `v4`: при каждом большом обновлении
+- **activate**: удаляет кэши со старой `VERSION` — это **инвалидация кэша**. Сейчас `v6`: при каждом большом обновлении
   (смена темы, новый дизайн) я поднимал версию, и старые кэши удалялись. Новый SW ждёт, появляется кнопка «Update», дальше `skipWaiting()` и перезагрузка.
 - **Стратегии**:
   - навигация: сначала сеть, офлайн — закэшированный `index.html`;
